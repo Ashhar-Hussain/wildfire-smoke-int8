@@ -6,3 +6,4 @@ __pycache__/
 *.data
 sym_shape_infer_temp.onnx
 results/run.log
+results/all.done
