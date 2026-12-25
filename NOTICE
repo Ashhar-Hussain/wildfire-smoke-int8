@@ -1,0 +1,7 @@
+This repository includes code from Pyronear's pyro-engine (https://github.com/pyronear/pyro-engine,
+pyro-predictor/pyro_predictor/utils.py and vision.py), Copyright (C) 2022-2026 Pyronear, licensed under the
+Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). The copied functions are in
+smoke/pyro_utils.py; the changes are listed at the top of that file.
+
+The model (pyronear/yolov11s, Apache 2.0) and the dataset (pyronear/pyro-sdis, Apache 2.0) are downloaded from
+the Hugging Face Hub when the scripts run; neither is redistributed here. No 8-bit model files are published.

@@ -1,0 +1,8 @@
+ext/
+models/
+.venv/
+__pycache__/
+*.parquet
+*.data
+sym_shape_infer_temp.onnx
+results/run.log

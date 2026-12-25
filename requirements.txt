@@ -1,0 +1,11 @@
+onnx>=1.17
+onnxruntime>=1.20
+sympy
+numpy
+pandas
+pyarrow
+opencv-python-headless
+pillow
+scipy
+matplotlib
+huggingface_hub
