@@ -58,6 +58,11 @@ python smoke/plot.py results/summary.json assets/int8_smoke.png
 
 On a 2-core CPU the whole run takes about two hours. `results/detections.jsonl` keeps every detection above 0.01 for every model and frame, so other thresholds can be studied without running the models again.
 
+## Prior work
+
+- Static 8-bit quantization of YOLO detectors is usually reported through mAP: for example, Karimov et al. ([arXiv:2508.19600](https://arxiv.org/abs/2508.19600), 2025) find 1.5 to 3.3 times speed-ups with TensorRT and a moderate mAP drop on clean images. Averages can hide large losses in single categories ([arXiv:2303.13003](https://arxiv.org/abs/2303.13003)), and Dutta et al. ([NeurIPS 2024](https://arxiv.org/abs/2407.09141)) showed for language models that answers can change while accuracy stays the same.
+- This repository looks at a deployed system instead: the same frames before and after quantization, at the thresholds the engine uses, split by plume size and by fire service.
+
 ## Limitations
 
 - One model and one quantization toolkit (ONNX Runtime on x86). The engine runs NCNN on Raspberry Pi computers; NCNN's own 8-bit tools may behave differently.
