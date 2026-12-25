@@ -16,16 +16,18 @@ T = "0.35"
 LABELS = {"fp32": "32-bit (deployed)", "int8_pc_mixed": "8-bit, per-channel,\ncalibrated on all services",
           "int8_pc_force06": "8-bit, per-channel,\ncalibrated on Force 06 only",
           "int8_pt_mixed": "8-bit, per-tensor\n(ONNX Runtime default)",
+          "int8_pc_mixed_cls_stem": "8-bit, class scores and\nfirst layer in 32 bits",
           "int8_all_mixed": "8-bit, head also\nin 8 bits"}
 SHORT = {"fp32": "32-bit (deployed)", "int8_pc_mixed": "8-bit per-channel, all services",
-         "int8_pc_force06": "8-bit per-channel, Force 06 only", "int8_pt_mixed": "8-bit per-tensor (default)"}
+         "int8_pc_force06": "8-bit per-channel, Force 06 only", "int8_pt_mixed": "8-bit per-tensor (default)",
+         "int8_pc_mixed_cls_stem": "8-bit, scores and first layer 32-bit"}
 COLORS = {"fp32": "#333333", "int8_pc_mixed": "#257de0", "int8_pc_force06": "#7aa6e8",
-          "int8_pt_mixed": "#f47230", "int8_all_mixed": "#b8b8b8"}
+          "int8_pt_mixed": "#f47230", "int8_pc_mixed_cls_stem": "#00a37a", "int8_all_mixed": "#b8b8b8"}
 models = [m for m in LABELS if m in res["models"]]
 INK = "#222222"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.edgecolor": "#999999", "text.color": INK})
-fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.0), gridspec_kw={"width_ratios": [1.1, 1]})
+fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.6), gridspec_kw={"width_ratios": [1.1, 1]})
 
 ax = axes[0]
 y = np.arange(len(models))[::-1]

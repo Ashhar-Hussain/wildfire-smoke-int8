@@ -75,6 +75,9 @@ def main():
     ap.add_argument("--head", default="float", choices=["float", "int8"],
                     help="float keeps the detection head's decoding (reshape, DFL, box maths, sigmoid, final "
                          "concat) in 32-bit; int8 quantizes every operation, as ONNX Runtime does by default")
+    ap.add_argument("--keep-float", default="",
+                    help="comma-separated node-name prefixes kept in 32-bit as well, e.g. /model.23/cv3. for the "
+                         "class branch of the head or /model.0/ for the first convolution")
     ap.add_argument("--out", default="models")
     a = ap.parse_args()
 
@@ -99,6 +102,9 @@ def main():
         for node in onnx.load(prep).graph.node:
             if node.name.startswith("/model.23/") and not node.name.startswith(("/model.23/cv2.", "/model.23/cv3.")):
                 exclude.append(node.name)
+    prefixes = tuple(p for p in a.keep_float.split(",") if p)
+    if prefixes:
+        exclude += [n.name for n in onnx.load(prep).graph.node if n.name.startswith(prefixes) and n.name not in exclude]
     print("operations kept in float:", len(exclude), flush=True)
     method = {"minmax": CalibrationMethod.MinMax, "percentile": CalibrationMethod.Percentile,
               "entropy": CalibrationMethod.Entropy}[a.method]
@@ -110,7 +116,7 @@ def main():
     # No CalibMaxIntermediateOutputs: in ONNX Runtime 1.32 it discards the collected ranges instead of merging
     # them. The min-max calibrator only keeps two small reductions per tensor and image, so memory stays low.
     info = {"name": a.name, "imgsz": a.imgsz, "partners": a.partners, "n": len(chosen), "per_partner": counts,
-            "per_channel": a.per_channel, "head": a.head, "kept_float": len(exclude), "method": a.method,
+            "per_channel": a.per_channel, "head": a.head, "keep_float": a.keep_float, "kept_float": len(exclude), "method": a.method,
             "seed": a.seed, "seconds": round(time.time() - t), "bytes": os.path.getsize(out)}
     with open(os.path.join(a.out, f"{a.name}.json"), "w") as f:
         json.dump(info, f, indent=1)

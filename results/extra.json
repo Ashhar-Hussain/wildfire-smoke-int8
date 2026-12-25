@@ -100,6 +100,54 @@
     Infinity
    ],
    "model_bytes": 10101915
+  },
+  "int8_pc_mixed_cls": {
+   "threshold_same_smoke_frames": 0.295,
+   "smoke_frames_there": 0.8450560652395515,
+   "clear_frames_there": 0.05405405405405406,
+   "threshold_same_false_alarms": 0.37,
+   "smoke_frames_at_same_false_alarms": 0.7757390417940877,
+   "clear_frames_at_same_false_alarms": 0.033783783783783786,
+   "boxes_lost_share_by_partner": {
+    "sdis-07": 0.08312342569269521,
+    "force-06": 0.0391566265060241,
+    "sdis-77": 0.25
+   },
+   "fp32_conf_median_found_by_partner": {
+    "sdis-07": 0.62218,
+    "force-06": 0.6624,
+    "sdis-77": 0.5915
+   },
+   "sdis77_vs_others_or_equal_conf": [
+    4.870922419606081,
+    2.445891019450428,
+    9.757255053884624
+   ],
+   "model_bytes": 10736611
+  },
+  "int8_pc_mixed_cls_stem": {
+   "threshold_same_smoke_frames": 0.285,
+   "smoke_frames_there": 0.8470948012232415,
+   "clear_frames_there": 0.05405405405405406,
+   "threshold_same_false_alarms": 0.345,
+   "smoke_frames_at_same_false_alarms": 0.8053007135575942,
+   "clear_frames_at_same_false_alarms": 0.033783783783783786,
+   "boxes_lost_share_by_partner": {
+    "sdis-07": 0.06801007556675064,
+    "force-06": 0.05120481927710843,
+    "sdis-77": 0.18
+   },
+   "fp32_conf_median_found_by_partner": {
+    "sdis-07": 0.62218,
+    "force-06": 0.6624,
+    "sdis-77": 0.5915
+   },
+   "sdis77_vs_others_or_equal_conf": [
+    3.2206145053815547,
+    1.6120446243113693,
+    6.578929899097186
+   ],
+   "model_bytes": 10736634
   }
  },
  "fp32_bytes": 38155661,

@@ -2,7 +2,7 @@
 
 Pyronear's open smoke detector watches for the first plume of a wildfire from camera towers in France, Spain and Chile. It is a YOLO11s model that reads every camera frame at 1024 x 1024. This repository asks a deployment question about it: **if the model is quantized to 8 bits after training, to run faster and in less memory on small computers, does it miss fires that the 32-bit model catches?** The answer is measured on the same frames for every version of the model, so each change can be counted, not only the average score.
 
-**Short answer:** the usual summary score barely moves, but at the alert threshold the 8-bit model misses smoke that the 32-bit model catches, small plumes most of all, and one fire service more than the others. Quantizing every operation, as the toolkit does by default, makes the detector blind.
+**Short answer:** the usual summary score barely moves, but at the alert threshold the 8-bit model misses smoke that the 32-bit model catches, small plumes most of all, and one fire service more than the others. Keeping the head's class scores and the first layer in 32 bits gives about half of it back for 7 ms more per frame. Quantizing every operation, as the toolkit does by default, makes the detector blind.
 
 ![Alarms on smoke and clear frames at the alert threshold, and plumes found by size](assets/int8_smoke.png)
 
@@ -12,6 +12,8 @@ Pyronear's open smoke detector watches for the first plume of a wildfire from ca
 | 8-bit, per-channel, ranges from all services | 0.705 | 76.0% | 103 / 20 | 3.4% | 50.0% | 118 of 126 | 117 ms | 10.3 MB |
 | 8-bit, per-channel, ranges from Force 06 only | 0.710 | 74.0% | 115 / 12 | 2.7% | 47.8% | 118 of 126 | 120 ms | 10.3 MB |
 | 8-bit, per-tensor (ONNX Runtime default) | 0.707 | 77.8% | 95 / 29 | 4.1% | 56.0% | 119 of 126 | 120 ms | 10.1 MB |
+| 8-bit, class scores of the head in 32 bits | 0.700 | 79.8% | 73 / 27 | 4.1% | 54.4% | 119 of 126 | 128 ms | 10.7 MB |
+| 8-bit, class scores and first layer in 32 bits | 0.719 | 80.1% | 64 / 21 | 3.4% | 55.7% | 121 of 126 | 124 ms | 10.7 MB |
 | 8-bit, every operation (head included) | none | 0% | 829 / 0 | 0% | 0% | 0 of 126 | 104 ms | 10.1 MB |
 
 All columns except AP50, time and size are at the engine's alert threshold of 0.35. Numbers: [`results/summary.json`](results/summary.json), [`results/extra.json`](results/extra.json), [`results/ap_paired_diff.json`](results/ap_paired_diff.json), [`results/sdis77_size_conf_or.json`](results/sdis77_size_conf_or.json).
@@ -24,9 +26,11 @@ All columns except AP50, time and size are at the engine's alert threshold of 0.
 6. **Where the calibration frames come from matters little here.** Ranges from Force 06 alone give 74.0% of smoke frames at 0.35, against 76.0% from all services. Per-tensor weights, ONNX Runtime's default, give 77.8% with slightly more false alarms (4.1%).
 7. **Quantizing every operation makes the detector blind.** With the detection head in 8 bits too, the model finds nothing on any of the 1,129 frames. Its output tensor holds box coordinates in pixels (up to 1024) next to scores between 0 and 1, and a single 8-bit scale for both rounds every score to zero. Keeping the head's 24 decoding operations in 32 bits costs 13 ms per frame.
 
-**What this means for an 8-bit deployment:** the speed-up is real, but the alert threshold tuned for the 32-bit model is too high for the 8-bit one. Before switching, re-pick the threshold on held-out frames, and check recall for small plumes and for each camera network, not only the average precision. The same pattern, a near-lossless average with missed fires underneath, is what [J2](https://github.com/Ashhar-Hussain/TinyMWAMNet) found for 8-bit wildfire image classifiers under distribution shift.
+8. **Keeping a few layers in 32 bits gives about half of it back.** With the head's class-score branch (39 operations) and the first convolution (3 operations) left in 32 bits, the average confidence loss on smoke boxes falls from 0.067 to 0.026, and at 0.35 the model raises an alarm on 80.1% of the smoke frames instead of 76.0% (64 frames lost and 21 gained, against 103 and 20), finds 55.7% of the small plumes instead of 50.0%, and catches 121 of the 126 smoke sequences, as many as the 32-bit model, with false alarms unchanged (3.4%). It costs 7 ms per frame (124 against 117 ms, still 2.6 times faster than 32 bits) and 0.4 MB. A threshold of 0.285 then catches as many smoke frames as the 32-bit model (84.7%) with 5.4% of the clear frames alarmed, where the plain 8-bit model needs 0.235 and 6.8%. The class branch alone gives most of the gain (79.8%, but 4.1% false alarms).
 
-**Next:** quantization-aware fine-tuning, or higher precision for the first layers and the head; NCNN's 8-bit path on a Raspberry Pi; and the engine's full alert logic on complete smoke sequences.
+**What this means for an 8-bit deployment:** the speed-up is real, but the alert threshold tuned for the 32-bit model is too high for the 8-bit one. Keep the head's class scores (and the first layer) in 32 bits, then re-pick the threshold on held-out frames, and check recall for small plumes and for each camera network, not only the average precision. The same pattern, a near-lossless average with missed fires underneath, is what [J2](https://github.com/Ashhar-Hussain/TinyMWAMNet) found for 8-bit wildfire image classifiers under distribution shift.
+
+**Next:** quantization-aware fine-tuning; NCNN's 8-bit path on a Raspberry Pi, with the same layers kept in higher precision; and the engine's full alert logic on complete smoke sequences.
 
 ## What was compared
 
@@ -53,6 +57,7 @@ All columns except AP50, time and size are at the engine's alert threshold of 0.
 pip install -r requirements.txt
 ./fetch.sh            # model and dataset from the Hugging Face Hub (about 1.4 GB)
 ./run_all.sh          # 8-bit versions, then every model on the validation frames; resumable
+./run_fixes.sh        # the two versions with layers kept in 32 bits, then the analysis again
 python smoke/plot.py results/summary.json assets/int8_smoke.png
 ```
 

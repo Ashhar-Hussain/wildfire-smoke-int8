@@ -882,6 +882,352 @@
     "force-06": null,
     "sdis-77": null
    }
+  },
+  "int8_pc_mixed_cls": {
+   "ms_median": 128.0,
+   "ap50": [
+    0.699753767557058,
+    0.6673132545369524,
+    0.7331283173555353
+   ],
+   "ap10": [
+    0.8929408685716834,
+    0.8750829506514742,
+    0.9115280502095762
+   ],
+   "by_threshold": {
+    "0.05": {
+     "smoke_images_alarmed": 0.9490316004077471,
+     "clear_images_alarmed": 0.2635135135135135,
+     "smoke_images_lost": 25,
+     "smoke_images_gained": 5,
+     "mcnemar_p_smoke": 0.0003249142318964005,
+     "clear_images_new_alarms": 10,
+     "clear_images_alarms_dropped": 11,
+     "image_flips": 0.045172719220549155,
+     "boxes_found": 0.899909008189263,
+     "boxes_lost": 35,
+     "boxes_gained": 9,
+     "mcnemar_p_boxes": 0.00010604466626773501,
+     "boxes_found_by_size": [
+      0.8169398907103825,
+      0.9617486338797814,
+      0.9209809264305178
+     ],
+     "boxes_lost_by_size": [
+      19,
+      4,
+      12
+     ],
+     "boxes_found_fp32_by_size": [
+      312,
+      355,
+      348
+     ],
+     "smoke_images_alarmed_by_partner": {
+      "sdis-07": 0.9544468546637744,
+      "force-06": 0.9915254237288136,
+      "sdis-77": 0.88
+     },
+     "boxes_lost_by_partner": {
+      "sdis-07": 12,
+      "force-06": 4,
+      "sdis-77": 13
+     },
+     "boxes_found_fp32_by_partner": {
+      "sdis-07": 473,
+      "force-06": 395,
+      "sdis-77": 115
+     },
+     "events_caught": 0.9920634920634921,
+     "events_lost": 1,
+     "events_gained": 0,
+     "events_caught_later": 3,
+     "events_caught_earlier": 1
+    },
+    "0.15": {
+     "smoke_images_alarmed": 0.9143730886850153,
+     "clear_images_alarmed": 0.14864864864864866,
+     "smoke_images_lost": 38,
+     "smoke_images_gained": 11,
+     "mcnemar_p_smoke": 0.00014197068519905542,
+     "clear_images_new_alarms": 9,
+     "clear_images_alarms_dropped": 4,
+     "image_flips": 0.05491585473870682,
+     "boxes_found": 0.8525932666060054,
+     "boxes_lost": 55,
+     "boxes_gained": 13,
+     "mcnemar_p_boxes": 2.7465771122682156e-07,
+     "boxes_found_by_size": [
+      0.7404371584699454,
+      0.9207650273224044,
+      0.896457765667575
+     ],
+     "boxes_lost_by_size": [
+      31,
+      14,
+      10
+     ],
+     "boxes_found_fp32_by_size": [
+      296,
+      348,
+      335
+     ],
+     "smoke_images_alarmed_by_partner": {
+      "sdis-07": 0.9154013015184381,
+      "force-06": 0.980225988700565,
+      "sdis-77": 0.808
+     },
+     "boxes_lost_by_partner": {
+      "sdis-07": 18,
+      "force-06": 14,
+      "sdis-77": 17
+     },
+     "boxes_found_fp32_by_partner": {
+      "sdis-07": 456,
+      "force-06": 383,
+      "sdis-77": 113
+     },
+     "events_caught": 0.9761904761904762,
+     "events_lost": 3,
+     "events_gained": 1,
+     "events_caught_later": 6,
+     "events_caught_earlier": 1
+    },
+    "0.35": {
+     "smoke_images_alarmed": 0.7981651376146789,
+     "clear_images_alarmed": 0.04054054054054054,
+     "smoke_images_lost": 73,
+     "smoke_images_gained": 27,
+     "mcnemar_p_smoke": 4.69241261264223e-06,
+     "clear_images_new_alarms": 3,
+     "clear_images_alarms_dropped": 2,
+     "image_flips": 0.09300265721877768,
+     "boxes_found": 0.7252047315741583,
+     "boxes_lost": 79,
+     "boxes_gained": 28,
+     "mcnemar_p_boxes": 8.420013817717518e-07,
+     "boxes_found_by_size": [
+      0.5437158469945356,
+      0.8114754098360656,
+      0.8201634877384196
+     ],
+     "boxes_lost_by_size": [
+      42,
+      20,
+      17
+     ],
+     "boxes_found_fp32_by_size": [
+      231,
+      310,
+      307
+     ],
+     "smoke_images_alarmed_by_partner": {
+      "sdis-07": 0.8177874186550976,
+      "force-06": 0.8898305084745762,
+      "sdis-77": 0.608
+     },
+     "boxes_lost_by_partner": {
+      "sdis-07": 33,
+      "force-06": 13,
+      "sdis-77": 25
+     },
+     "boxes_found_fp32_by_partner": {
+      "sdis-07": 397,
+      "force-06": 332,
+      "sdis-77": 100
+     },
+     "events_caught": 0.9444444444444444,
+     "events_lost": 3,
+     "events_gained": 1,
+     "events_caught_later": 7,
+     "events_caught_earlier": 4
+    }
+   },
+   "matched_conf_shift_mean": -0.03384711481844946,
+   "matched_conf_shift_by_size": [
+    -0.048553630573248414,
+    -0.0362183193277311,
+    -0.018144913793103446
+   ],
+   "matched_conf_shift_by_partner": {
+    "sdis-07": -0.027565875,
+    "force-06": -0.021166416040100253,
+    "sdis-77": -0.10328798165137613
+   }
+  },
+  "int8_pc_mixed_cls_stem": {
+   "ms_median": 124.3,
+   "ap50": [
+    0.7191088034585358,
+    0.6887211082946427,
+    0.7521595196786047
+   ],
+   "ap10": [
+    0.8929267531352749,
+    0.8753003006983929,
+    0.9115100482957191
+   ],
+   "by_threshold": {
+    "0.05": {
+     "smoke_images_alarmed": 0.9500509683995922,
+     "clear_images_alarmed": 0.25,
+     "smoke_images_lost": 23,
+     "smoke_images_gained": 4,
+     "mcnemar_p_smoke": 0.000310748815536499,
+     "clear_images_new_alarms": 9,
+     "clear_images_alarms_dropped": 12,
+     "image_flips": 0.042515500442869794,
+     "boxes_found": 0.8944494995450409,
+     "boxes_lost": 38,
+     "boxes_gained": 6,
+     "mcnemar_p_boxes": 9.430375484953402e-07,
+     "boxes_found_by_size": [
+      0.8087431693989071,
+      0.9562841530054644,
+      0.9182561307901907
+     ],
+     "boxes_lost_by_size": [
+      20,
+      5,
+      13
+     ],
+     "boxes_found_fp32_by_size": [
+      312,
+      355,
+      348
+     ],
+     "smoke_images_alarmed_by_partner": {
+      "sdis-07": 0.9457700650759219,
+      "force-06": 0.9915254237288136,
+      "sdis-77": 0.912
+     },
+     "boxes_lost_by_partner": {
+      "sdis-07": 17,
+      "force-06": 10,
+      "sdis-77": 6
+     },
+     "boxes_found_fp32_by_partner": {
+      "sdis-07": 473,
+      "force-06": 395,
+      "sdis-77": 115
+     },
+     "events_caught": 0.9920634920634921,
+     "events_lost": 1,
+     "events_gained": 0,
+     "events_caught_later": 2,
+     "events_caught_earlier": 1
+    },
+    "0.15": {
+     "smoke_images_alarmed": 0.9143730886850153,
+     "clear_images_alarmed": 0.12837837837837837,
+     "smoke_images_lost": 34,
+     "smoke_images_gained": 7,
+     "mcnemar_p_smoke": 2.532080361561384e-05,
+     "clear_images_new_alarms": 9,
+     "clear_images_alarms_dropped": 7,
+     "image_flips": 0.050487156775907885,
+     "boxes_found": 0.8598726114649682,
+     "boxes_lost": 43,
+     "boxes_gained": 9,
+     "mcnemar_p_boxes": 2.0377698612961126e-06,
+     "boxes_found_by_size": [
+      0.7568306010928961,
+      0.9262295081967213,
+      0.896457765667575
+     ],
+     "boxes_lost_by_size": [
+      23,
+      10,
+      10
+     ],
+     "boxes_found_fp32_by_size": [
+      296,
+      348,
+      335
+     ],
+     "smoke_images_alarmed_by_partner": {
+      "sdis-07": 0.9002169197396963,
+      "force-06": 0.9858757062146892,
+      "sdis-77": 0.864
+     },
+     "boxes_lost_by_partner": {
+      "sdis-07": 20,
+      "force-06": 9,
+      "sdis-77": 8
+     },
+     "boxes_found_fp32_by_partner": {
+      "sdis-07": 456,
+      "force-06": 383,
+      "sdis-77": 113
+     },
+     "events_caught": 0.9761904761904762,
+     "events_lost": 3,
+     "events_gained": 1,
+     "events_caught_later": 6,
+     "events_caught_earlier": 1
+    },
+    "0.35": {
+     "smoke_images_alarmed": 0.8012232415902141,
+     "clear_images_alarmed": 0.033783783783783786,
+     "smoke_images_lost": 64,
+     "smoke_images_gained": 21,
+     "mcnemar_p_smoke": 3.276470353441135e-06,
+     "clear_images_new_alarms": 1,
+     "clear_images_alarms_dropped": 1,
+     "image_flips": 0.07705934455270151,
+     "boxes_found": 0.7306642402183804,
+     "boxes_lost": 68,
+     "boxes_gained": 23,
+     "mcnemar_p_boxes": 2.5221536534654515e-06,
+     "boxes_found_by_size": [
+      0.5573770491803278,
+      0.8278688524590164,
+      0.8065395095367848
+     ],
+     "boxes_lost_by_size": [
+      32,
+      14,
+      22
+     ],
+     "boxes_found_fp32_by_size": [
+      231,
+      310,
+      307
+     ],
+     "smoke_images_alarmed_by_partner": {
+      "sdis-07": 0.8091106290672451,
+      "force-06": 0.8785310734463276,
+      "sdis-77": 0.672
+     },
+     "boxes_lost_by_partner": {
+      "sdis-07": 27,
+      "force-06": 17,
+      "sdis-77": 18
+     },
+     "boxes_found_fp32_by_partner": {
+      "sdis-07": 397,
+      "force-06": 332,
+      "sdis-77": 100
+     },
+     "events_caught": 0.9603174603174603,
+     "events_lost": 2,
+     "events_gained": 2,
+     "events_caught_later": 8,
+     "events_caught_earlier": 2
+    }
+   },
+   "matched_conf_shift_mean": -0.026285929549902155,
+   "matched_conf_shift_by_size": [
+    -0.044872113564668775,
+    -0.021986843575418996,
+    -0.01374198847262248
+   ],
+   "matched_conf_shift_by_partner": {
+    "sdis-07": -0.024260167014613785,
+    "force-06": -0.013546859296482413,
+    "sdis-77": -0.08076808695652174
+   }
   }
  }
 }
