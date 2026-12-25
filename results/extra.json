@@ -1,0 +1,107 @@
+{
+ "fp32_at_0.35": {
+  "smoke_frames": 0.8450560652395515,
+  "clear_frames": 0.033783783783783786,
+  "n_clear": 148
+ },
+ "models": {
+  "int8_pc_mixed": {
+   "threshold_same_smoke_frames": 0.235,
+   "smoke_frames_there": 0.8511722731906218,
+   "clear_frames_there": 0.06756756756756757,
+   "threshold_same_false_alarms": 0.3,
+   "smoke_frames_at_same_false_alarms": 0.7859327217125383,
+   "clear_frames_at_same_false_alarms": 0.033783783783783786,
+   "boxes_lost_share_by_partner": {
+    "sdis-07": 0.12342569269521411,
+    "force-06": 0.06927710843373494,
+    "sdis-77": 0.3
+   },
+   "fp32_conf_median_found_by_partner": {
+    "sdis-07": 0.62218,
+    "force-06": 0.6624,
+    "sdis-77": 0.5915
+   },
+   "sdis77_vs_others_or_equal_conf": [
+    3.715982106017459,
+    2.026686455138093,
+    6.821755655330687
+   ],
+   "model_bytes": 10281372
+  },
+  "int8_pc_force06": {
+   "threshold_same_smoke_frames": 0.215,
+   "smoke_frames_there": 0.8521916411824668,
+   "clear_frames_there": 0.0472972972972973,
+   "threshold_same_false_alarms": 0.22,
+   "smoke_frames_at_same_false_alarms": 0.8430173292558614,
+   "clear_frames_at_same_false_alarms": 0.033783783783783786,
+   "boxes_lost_share_by_partner": {
+    "sdis-07": 0.15113350125944586,
+    "force-06": 0.0783132530120482,
+    "sdis-77": 0.35
+   },
+   "fp32_conf_median_found_by_partner": {
+    "sdis-07": 0.62218,
+    "force-06": 0.6624,
+    "sdis-77": 0.5915
+   },
+   "sdis77_vs_others_or_equal_conf": [
+    3.959849684198865,
+    2.164150546601202,
+    7.451977620097133
+   ],
+   "model_bytes": 10281369
+  },
+  "int8_pt_mixed": {
+   "threshold_same_smoke_frames": 0.27,
+   "smoke_frames_there": 0.8470948012232415,
+   "clear_frames_there": 0.05405405405405406,
+   "threshold_same_false_alarms": 0.355,
+   "smoke_frames_at_same_false_alarms": 0.7553516819571865,
+   "clear_frames_at_same_false_alarms": 0.033783783783783786,
+   "boxes_lost_share_by_partner": {
+    "sdis-07": 0.09319899244332494,
+    "force-06": 0.08132530120481928,
+    "sdis-77": 0.31
+   },
+   "fp32_conf_median_found_by_partner": {
+    "sdis-07": 0.62218,
+    "force-06": 0.6624,
+    "sdis-77": 0.5915
+   },
+   "sdis77_vs_others_or_equal_conf": [
+    4.089664321093725,
+    2.2980573464772918,
+    7.087643218862341
+   ],
+   "model_bytes": 10081235
+  },
+  "int8_all_mixed": {
+   "threshold_same_smoke_frames": null,
+   "smoke_frames_there": null,
+   "clear_frames_there": null,
+   "threshold_same_false_alarms": 0.05,
+   "smoke_frames_at_same_false_alarms": 0.0,
+   "clear_frames_at_same_false_alarms": 0.0,
+   "boxes_lost_share_by_partner": {
+    "sdis-07": 1.0,
+    "force-06": 1.0,
+    "sdis-77": 1.0
+   },
+   "fp32_conf_median_found_by_partner": {
+    "sdis-07": 0.62218,
+    "force-06": 0.6624,
+    "sdis-77": 0.5915
+   },
+   "sdis77_vs_others_or_equal_conf": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "model_bytes": 10101915
+  }
+ },
+ "fp32_bytes": 38155661,
+ "fp32_prep_max_top_conf_diff": 0.0
+}
